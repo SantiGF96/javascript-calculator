@@ -1,0 +1,88 @@
+/* Reset CSS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Franklin Gothic Medium";
+}
+/* Padding del body para que la calculadora no esté pegada al borde del navegador. */
+body {
+  padding: 50px;
+}
+
+/* Estilo de la carcasa(caja de la calculadora). 
+   Le ponemos un borde y border-radius para redondear las esquinas 
+   margin 0 auto centra el bloque horizontalmente.
+   display: grid con una sola columna (1fr) pone la pantalla y la botonera una encima de la otra y gap las separa.
+   width y height son el ancho y el alto de la misma.
+   Ponemos un poco de padding para espaciar un poco los botones y la pantalla con respecto a la carcasa.
+   Background-color y box shadow para darle color y sombra por el exterior
+*/
+#carcasa {
+  border: 2px solid rgb(90, 89, 89);
+  border-radius: 30px;
+  margin: 0 auto;
+  height: 600px;
+  width: 400px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 20px;
+  background-color: rgb(237, 243, 251);
+  box-shadow: 10px 10px 20px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilo de la pantalla de la calculadora 
+    El box shadow esta vez es inset para darle un poco de sombra a la pantalla para que parezca que tiene profundidad
+    Y alineamos el texto al final para que se parezca a una calculadora tradicional.
+*/
+#pantalla {
+  border: 2px solid rgb(90, 89, 89);
+  width: 100%;
+  height: 80px;
+  border-radius: 20px;
+  box-shadow: inset 0px 5px 15px 0px rgba(0, 0, 0, 0.2);
+  text-align: end;
+  padding: 16px;
+}
+/* Estilo de la botonera
+   Display: grid con 4 columnas de botones con un espacio de 8px entre ellas y una altura de 360px cada columna
+*/
+#botoeira {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 8px;
+  height: 360px;
+}
+/* Estilo de las teclas.
+   Esta vez el display es flex porque sólo necesitamos operar en un eje, centramos el contenido de las teclas en el eje x
+   con justify-content:center, y con el eje y con align-items: center.
+   Cambiamos el tamaño de fuente con font-size 
+   Cambiamos el cursor cuando pasemos por encima con pointer para que sea más visual y 
+   cambiamos el color cuando pasamos por encima con &:hover
+*/
+
+.tecla {
+  border: 1px solid rgb(90, 89, 89);
+  border-radius: 25px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(226, 237, 255);
+  font-size: 2.5rem;
+  cursor: pointer;
+  &:hover {
+    background-color: rgb(195, 208, 228);
+  }
+}
+/* Estilo de las teclas CE y C exclusivamente
+   Simplemente cambiamos lo que ocupan con span 2. 
+*/
+
+#teclaCE,
+#teclaC {
+  grid-column: span 2;
+}
+
